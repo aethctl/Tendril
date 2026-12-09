@@ -1,0 +1,32 @@
+{
+  "api": 1,
+  "id": "rashin",
+  "name": "Rashin",
+  "version": "0.1.0",
+  "description": "AI-assisted pull request reviews, fixes and merge conflict resolution through Ryoku's Prowl gateway.",
+  "author": "Ryoku",
+  "provider": "prowl",
+  "actions": [
+    {
+      "id": "review",
+      "title": "Review pull request",
+      "context": "pull",
+      "result": "text",
+      "prompt": "Review the supplied pull request, including changes, reviews and checks. Prioritise concrete correctness, regression and security issues. Identify file and line evidence, explain fixes and suggest tests. Distinguish uncertainty from findings."
+    },
+    {
+      "id": "fix",
+      "title": "Propose PR fixes",
+      "context": "pull",
+      "result": "patch",
+      "prompt": "Address actionable review findings and failures from the supplied context. Propose a minimal unified Git diff against the exact head commit. Modify only existing files listed in the supplied allowed paths. Do not invent missing context. Return an empty patch if a safe fix cannot be derived."
+    },
+    {
+      "id": "resolve",
+      "title": "Resolve conflict",
+      "context": "conflict",
+      "result": "patch",
+      "prompt": "Resolve the selected conflicted text file using its working tree content and available base, ours and theirs stages. Preserve the intent of both sides where possible. Return a unified Git diff against the current working tree file, removing conflict markers. Change only that file. Explain any ambiguity, and return an empty patch when a safe resolution is not possible."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+# Maintainer: Tendril contributors
+pkgname=tendril
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Native GitHub desktop client for Linux'
+arch=('x86_64' 'aarch64')
+url='https://github.com/aethctl/tendril'
+license=('GPL-3.0-only')
+depends=('git' 'github-cli' 'wayland' 'libxkbcommon' 'libglvnd' 'vulkan-icd-loader'
+         'libx11' 'libxcursor' 'libxfixes' 'libxcb' 'librsvg' 'xdg-utils' 'xdg-desktop-portal')
+makedepends=('go' 'pkgconf' 'vulkan-headers')
+optdepends=('matugen: wallpaper colours' 'neovim: integrated editor')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  export GOPATH="$srcdir/gopath"
+  go mod download -x
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  export GOPATH="$srcdir/gopath"
+  export CGO_CPPFLAGS="$CPPFLAGS" CGO_CFLAGS="$CFLAGS" CGO_CXXFLAGS="$CXXFLAGS" CGO_LDFLAGS="$LDFLAGS"
+  export GOFLAGS='-buildmode=pie -trimpath -mod=readonly -modcacherw'
+  go build -ldflags "-linkmode=external -X main.version=$pkgver" -o tendril ./cmd/tendril
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  export GOPATH="$srcdir/gopath" HOME="$srcdir/home"
+  mkdir -p "$HOME"
+  go test ./...
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 tendril "$pkgdir/usr/bin/tendril"
+  install -Dm644 packaging/tendril.desktop "$pkgdir/usr/share/applications/dev.tendril.Tendril.desktop"
+  install -Dm644 assets/tendril.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/dev.tendril.Tendril.svg"
+  install -Dm644 packaging/matugen/tendril.json "$pkgdir/usr/share/tendril/matugen/tendril.json"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

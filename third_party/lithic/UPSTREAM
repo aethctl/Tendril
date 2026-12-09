@@ -1,0 +1,11 @@
+Lithic Go library, copied from the Ryoku project.
+
+Source:  https://github.com/Ryoku-dev/ryoku/tree/hyperion/docs/lithic/library/go
+Commit:  1f0f20de9be142b48fea9ac96f587f96c797397a
+Licence: GPL-3.0 (see LICENSE). Fonts are OFL-1.1 (fonts/*-OFL.txt).
+         Material Symbols are Apache-2.0 (symbols/LICENSE, symbols/NOTICE).
+
+Removed from the copy: term/ (terminal stack) and cmd/ (generators), which
+Tendril does not use. tokens.json lives upstream in docs/lithic/tokens.json;
+the generated tokens/ package is kept as is. go.mod was trimmed to the
+dependencies of the kept packages. No Go source is modified.

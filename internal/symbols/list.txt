@@ -1,0 +1,85 @@
+# Material Symbols Sharp used by Tendril, weight 400. Regenerate with:
+# go run ./tools/tendril-symbols -dir internal/symbols
+account_tree
+add
+archive
+arrow_back
+arrow_downward
+arrow_forward
+arrow_upward
+bug_report
+call_merge
+call_split
+cancel
+check
+check_circle
+chevron_left
+chevron_right
+close
+cloud_download
+cloud_off
+cloud_sync
+code
+commit
+compare_arrows
+content_copy
+dashboard fill
+delete
+description
+difference fill
+done_all
+download
+edit
+error
+expand_less
+expand_more
+fork_right
+folder fill
+folder_open
+forum
+history fill
+hourglass_empty
+inventory_2 fill
+key
+label
+lock
+login
+logout
+merge fill
+more_vert
+notifications
+open_in_new
+person
+play_arrow
+public
+publish
+refresh
+replay
+rocket_launch fill
+schedule
+search
+sell
+settings fill
+star fill
+stop
+sync
+terminal
+tune
+undo
+unfold_less
+unfold_more
+upload
+visibility
+warning
+minimize
+crop_square
+check_box
+check_box_outline_blank
+indeterminate_check_box
+circle
+radio_button_unchecked
+info
+add_circle
+do_not_disturb_on
+help
+monitoring

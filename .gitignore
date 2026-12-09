@@ -1,0 +1,13 @@
+/tendril
+/bin/
+/dist/
+/result
+*.test
+*.out
+/shots/
+/vendor/
+
+# Internal development documents
+/HANDOFF.md
+/CLAUDE.md
+/AGENTS.md

@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Install Gio's build libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config libwayland-dev libxkbcommon-dev \
+            libxkbcommon-x11-dev libgles2-mesa-dev libegl1-mesa-dev libx11-xcb-dev libxcursor-dev \
+            libxfixes-dev libvulkan-dev
+      - name: Format
+        run: test -z "$(gofmt -l cmd internal tools plugins)" || { gofmt -l cmd internal tools plugins; exit 1; }
+      - name: Vet
+        run: go vet ./...
+      - name: Test
+        run: |
+          git config --global user.name "Tendril CI"
+          git config --global user.email "ci@tendril.invalid"
+          go test -race ./...
+      - name: Build
+        run: go build -trimpath -o tendril ./cmd/tendril
+
+  nix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - run: nix build .#tendril -L
+      - run: ./result/bin/tendril -version

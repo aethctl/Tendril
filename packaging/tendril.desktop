@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Tendril
+GenericName=GitHub Client
+Comment=Repositories, pull requests, Actions and issues from GitHub
+Exec=tendril
+Icon=dev.tendril.Tendril
+Terminal=false
+Categories=Development;RevisionControl;
+Keywords=git;github;pull request;actions;ci;
+StartupWMClass=tendril
+Actions=Monitor;
+
+[Desktop Action Monitor]
+Name=Development Monitor
+Exec=tendril --monitor
