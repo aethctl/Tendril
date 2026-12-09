@@ -14,7 +14,6 @@
     <img src="https://img.shields.io/badge/Wayland%20%2B%20X11-0d1117?style=flat-square" alt="Wayland and X11">
     <img src="https://img.shields.io/badge/Neovim-0d1117?style=flat-square&logo=neovim&logoColor=57A143" alt="Neovim">
     <img src="https://img.shields.io/badge/Nix-0d1117?style=flat-square&logo=nixos&logoColor=7EBAE4" alt="Nix">
-    <img src="https://img.shields.io/badge/0.1.0-early%20preview-30363d?style=flat-square" alt="Early preview 0.1.0">
   </p>
   <p><a href="#install">Install</a> · <a href="#workflow">Workflow</a> · <a href="#make-it-yours">Appearance</a> · <a href="#plugins">Plugins</a> · <a href="#contributing">Contribute</a></p>
   <a href="assets/previews/dashboard.png"><img src="assets/previews/dashboard.png" width="100%" alt="Tendril dashboard showing GitHub contributions, repository statistics, and recent builds"></a>
@@ -23,15 +22,14 @@
 
 ## One workspace. Less switching.
 
-Tendril brings GitHub, local Git, your editor and your shell into a single native application. Browse a repository, review a pull request, inspect a failing workflow, make a change and return to your development dashboard without switching to another application.
+Tendril brings GitHub, local Git, neovim and your shell into a single app. Browse repos, review a PR, inspect workflows, make a change and return to your development dashboard without switching to another application.
 
-Written in Go with [Gio](https://gioui.org), Tendril uses your installed Git and GitHub CLI. There is no Electron runtime or embedded webview. It runs on Wayland and X11, independently of any particular desktop environment or Linux distribution.
+Written in Go with [Gio](https://gioui.org), Tendril uses your installed Git and GitHub CLI. No Electron or embedded webview. it runs on Wayland and X11 independently of any DE/ WM or distro.
 
 <details>
 <summary><strong>Watch a tour of Tendril</strong></summary>
 <br>
-<img src="assets/previews/tour.gif" width="100%" alt="Animated slideshow of six real Tendril screenshots">
-<br><sub>A slideshow of actual application captures, not a recording of live interactions.</sub>
+<img src="assets/previews/tour.gif" width="100%" alt="animated slideshow ">
 </details>
 
 ## Workflow
@@ -41,69 +39,65 @@ Written in Go with [Gio](https://gioui.org), Tendril uses your installed Git and
     <td width="50%" valign="top">
       <a href="assets/previews/repositories.png"><img src="assets/previews/repositories.png" width="100%" alt="Repository browser rendering a rich GitHub README with images"></a>
       <h3>Discover and explore</h3>
-      Browse repositories, discover open source, inspect files and read rich READMEs with their images rendered inside Tendril. Clone projects into your local workspace.
+      Browse repos, discover open source projects, inspect files and read READMEs with their images rendered inside Tendril. Clone projects directly from the app.
     </td>
     <td width="50%" valign="top">
       <a href="assets/previews/actions.png"><img src="assets/previews/actions.png" width="100%" alt="GitHub Actions workflow with job timeline and searchable logs"></a>
       <h3>Understand every build</h3>
-      Inspect workflow runs, job timelines, searchable logs and artifacts. CI watch follows GitHub Actions for the commit you just pushed, with progress and completion notifications.
+      Inspect workflow runs, job timelines and searchable logs. CI watch follows GitHub Actions for the commit you just pushed with progress and completion notifications.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="assets/previews/neovim.png"><img src="assets/previews/neovim.png" width="100%" alt="Embedded Neovim showing a Nix source file and project tree"></a>
-      <h3>Your editor, unchanged</h3>
-      A real embedded Neovim session, not a lookalike. Use your own configuration, plugins, keybindings and editing workflow directly inside Tendril.
+      <h3>Neovim support</h3>
+      An embedded Neovim session using your own config, plugins, keybindings and editing workflow directly inside Tendril.
     </td>
     <td width="50%" valign="top">
       <a href="assets/previews/terminal.png"><img src="assets/previews/terminal.png" width="100%" alt="Integrated PTY terminal running the user's Zsh shell and coloured file listing"></a>
-      <h3>Your shell, at home</h3>
-      Open a real PTY-backed terminal in the active repository, with your installed shell and environment. Keep the session open while navigating the application.
+      <h3>Bash, Zsh + Fish</h3>
+      Open a real PTY-backed terminal in the active repository, with your installed shell and environment. 
     </td>
   </tr>
 </table>
 
-**More than a repository browser.**
+**Features**
 
 | Workspace | Capabilities |
 | :-- | :-- |
 | Home | Contribution heatmap, activity, recent builds, review requests and repository overview |
-| Repositories | Search, clone, create, star, browse files and render READMEs |
-| Changes | Stage and unstage files, hunks and lines; commit, amend, stash, fetch, pull and push |
-| History | Commit graph, search and per-commit diffs |
+| Repositories | Search, clone, create, star and browse files |
+| Changes | Stage and unstage files, commit, amend, stash, fetch, pull and push |
+| History | Commit graph, search and commit diffs |
 | Branches | Branches, tags, remotes, worktrees, stashes and ref comparison |
 | Pull requests | Conversation, changed files, checks, reviews and merging |
-| Actions | Workflow runs, job timelines, searchable logs, artifacts, re-runs and cancellation |
+| Actions | Workflow runs, job timelines, searchable logs, artifacts, reruns and cancellation |
 | Issues & releases | Issue management, release drafts, publishing and assets |
 
-Destructive operations require confirmation. Tendril does not force-push. GitHub authentication uses `gh`, so Tendril does not write GitHub tokens into its own configuration, cache or logs.
+Destructive operations require confirmation. Tendril does not force push. GitHub authentication uses `gh`, so Tendril does not write GitHub tokens into its own configuration, cache or logs.
 
-## Make it yours
+## Theming
 
 <a href="assets/previews/appearance.png"><img src="assets/previews/appearance.png" width="100%" alt="Tendril appearance settings showing independent design styles, colour schemes, accent controls and theme import and export"></a>
 
-**A design language is not a colour scheme.** Tendril treats them independently so you can make the application fit your desktop, rather than the other way around.
-
 | Interface styles | Colour schemes |
 | :-- | :-- |
-| Lithic | Catppuccin |
-| GitHub-inspired | Gruvbox |
-| Material 3-inspired | Rosé Pine |
-| Adwaita-inspired | Nord |
-| Fluent-inspired | Tokyo Night |
+| Lithic (Ryoku) | Catppuccin |
+| GitHub | Gruvbox |
+| Material 3 (Google) | Rosé Pine |
+| Adwaita (GNOME) | Nord |
+| Fluent (Win11) | Tokyo Night |
 | | Kanagawa |
 | | Dracula |
 | | Monochrome |
 
-Five interface styles, eight colour schemes and light and dark variants give you **80 preset combinations**, before custom accents and dynamic wallpaper palettes enter the equation.
+Includes Matugen integration, optional Ryoku palette integration (Requires Ryoku), custom palettes, theme import and export, high contrast, adjustable motion, interface scaling and a collapsible sidebar for tiled desktops.
 
-Includes live style switching, Matugen integration, optional Ryoku palette integration, custom palettes, theme import and export, high contrast, adjustable motion, interface scaling and a collapsible sidebar for tiled desktops.
-
-Optional Discord Rich Presence changes its activity text and contextual artwork with the current page, including the Neovim logo in the editor. It uses Tendril's registered Discord application automatically, without requiring each user to configure an application ID. Repository names, branches and filenames stay private.
+Optional Discord Rich Presence changes its activity text and secondary artwork with the current page, including the Neovim logo in the editor. without requiring each user to configure an application ID. Repo names, branches and filenames arent shown.
 
 ## Plugins
 
-Tendril has a versioned, manifest-based extension system. Install local manifests, enable or disable plugins, and contribute new actions to the bundled catalog with a pull request. Approval is tied to the manifest's digest, so modified plugins need to be approved again.
+Tendril has a versioned, manifest based extension system. Install local manifests, enable or disable plugins, and contribute new actions to the bundled catalog with a pull request. Approval is tied to the manifests digest, so modified plugins need to be approved again.
 
 ### Rashin
 
@@ -111,7 +105,7 @@ The first bundled plugin connects Tendril to [Prowl](https://github.com/neur0map
 
 | Action | What it does |
 | :-- | :-- |
-| Review pull request | Analyse changed files, review comments and check metadata |
+| Review pull request | Analyses changed files, review comments and check metadata |
 | Propose PR fixes | Generate a reviewable unified diff against a clean checkout of the exact PR head |
 | Resolve conflict | Propose a resolution for a selected text conflict using the available Git stages |
 
@@ -132,8 +126,6 @@ Each AI request requires approval before sending repository context. Prowl may r
 See the [plugin development guide](plugins/README.md) for the manifest format, capabilities and contribution workflow.
 
 ## Install
-
-Tendril is an early preview. Build from source using Nix or a standard Go toolchain.
 
 ### Nix
 
@@ -174,12 +166,6 @@ tendril --monitor
 
 The monitor is a compact view of development activity. The full application opens with your local repository and GitHub account available in one workspace.
 
-## Early preview
-
-Tendril 0.1.0 is the foundation for an extensible native GitHub client. The core workflows, appearance system and plugin host are implemented. The terminal currently has limited scrollback and clipboard functionality, and advanced TUI compatibility is still being refined. Rashin's live model review and synthetic patch workflow have been tested; real PR and AI conflict workflows need further end-to-end coverage. CI watch has commit-matching tests but still needs a live push validation.
-
-Future development will expand plugin providers and capabilities, improve terminal emulation and deepen the GitHub workflow. Feedback and reproducible bug reports are welcome.
-
 ## Contributing
 
 Contribute fixes, new features, appearance improvements or plugins. Start by reading the source and the [plugin guide](plugins/README.md) if you're building an extension.
@@ -189,13 +175,11 @@ nix develop
 go test -race ./...
 go vet ./...
 ```
-
-Please keep contributions focused, document relevant behaviour and test changes before opening a pull request. See [LICENSE](LICENSE) for the project's licensing terms.
+ See [LICENSE](LICENSE) for the project's licensing terms.
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/tendril-logo-white.svg">
     <img src="assets/tendril-logo-black.svg" width="42" alt="Tendril">
   </picture>
-  <p><strong>Built for your workflow. Native by design.</strong></p>
 </div>
