@@ -17,7 +17,6 @@
   </p>
   <p><a href="#install">Install</a> · <a href="#workflow">Workflow</a> · <a href="#make-it-yours">Appearance</a> · <a href="#plugins">Plugins</a> · <a href="#contributing">Contribute</a></p>
   <a href="assets/previews/dashboard.png"><img src="assets/previews/dashboard.png" width="100%" alt="Tendril dashboard showing GitHub contributions, repository statistics, and recent builds"></a>
-  <sub>Actual Tendril interface, running natively on Linux.</sub>
 </div>
 
 ## One workspace. Less switching.
